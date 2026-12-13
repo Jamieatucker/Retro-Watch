@@ -33,11 +33,10 @@ jobs:
       - name: Test
         run: npm test
 
-      - name: Build
-        # Project site lives at https://<user>.github.io/Retro-Watch/
-        run: npm run build
-        env:
-          GITHUB_PAGES: 'true'
+      - name: Build for Pages root
+        # Also used when Pages source is GitHub Actions; primary path is
+        # committing root publish via npm run build:pages on main.
+        run: npm run build:pages
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
