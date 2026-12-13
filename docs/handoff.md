@@ -6,10 +6,17 @@ Plain-English guide for running and sharing the app.
 You pick a video on your phone or computer, choose PSP or 3DS, wait while your device converts it locally, then download the new file. Nothing is uploaded to a server.
 
 ## Hosting (GitHub Pages)
-1. Pushes to `main` run `.github/workflows/deploy-pages.yml`, which builds the Vite app and deploys the `dist/` artifact.
-2. In the GitHub repo: **Settings → Pages → Build and deployment → Source: GitHub Actions** (not “Deploy from a branch”). Serving the raw repo root shows only the skip link because browsers cannot run `src/main.tsx`.
-3. Site URL: `https://jamieatucker.github.io/Retro-Watch/` (trailing slash). Production builds use `base: /Retro-Watch/`.
-4. Open the published URL over HTTPS (required for installable PWAs).
+**Required one-time setting** (otherwise the live URL serves source TSX and only the skip link appears):
+
+1. Open the repo on GitHub → **Settings → Pages**.
+2. Under **Build and deployment**, choose one:
+   - **Preferred:** Source = **GitHub Actions** (uses `.github/workflows/deploy-pages.yml`), or
+   - **Fallback:** Source = **Deploy from a branch**, Branch = `main`, Folder = **`/site`** (committed production build).
+3. Do **not** use Folder `/ (root)` — that publishes `src/main.tsx`, which browsers cannot run.
+4. Site URL: `https://jamieatucker.github.io/Retro-Watch/` (keep the trailing slash).
+5. HTTPS is required for installable PWAs.
+
+After changing the setting, wait a minute and hard-refresh. Rebuild `site/` locally with `GITHUB_PAGES=true npm run build && rm -rf site && cp -R dist site` when updating the fallback folder.
 
 ## Using the converter
 1. Tap **Upload video** and choose a clip.

@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "icons": "node scripts/render-logo-pngs.mjs"
+    "icons": "node scripts/render-logo-pngs.mjs",
+    "build:pages": "GITHUB_PAGES=true npm run build && rm -rf site && cp -R dist site"
   },
   "dependencies": {
     "@ffmpeg/ffmpeg": "^0.12.15",
