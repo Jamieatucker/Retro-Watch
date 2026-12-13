@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./public/icon-512.png" alt="Retro Watch logo" width="160" height="160" />
+  <img src="./public/logo.svg" alt="Retro Watch logo" width="160" height="160" />
 </p>
 
 **Retro Watch** is a Progressive Web App that converts your videos into formats that play on classic handhelds like the PSP and Nintendo 3DS—right on your browser/device.
