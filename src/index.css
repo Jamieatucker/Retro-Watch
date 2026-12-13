@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Press+Start+2P&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* CRT phosphor on charcoal — high contrast for WCAG */
+  --phosphor: 140 100% 62%;
+  --phosphor-dim: 140 45% 68%;
+  --phosphor-glow: 140 100% 72%;
+  --crt-bg: 150 12% 7%;
+  --crt-panel: 150 10% 12%;
+  --crt-border: 150 8% 28%;
+  --crt-muted: 150 6% 55%;
+  --crt-danger: 8 85% 68%;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  background: hsl(var(--crt-bg));
+  color: hsl(var(--phosphor));
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    hsl(0 0% 0% / 0.18) 3px,
+    hsl(0 0% 0% / 0.18) 4px
+  );
+  animation: scan 8s linear infinite;
+  opacity: 0.35;
+}
+
+/* Visible keyboard focus fallback */
+:focus-visible {
+  outline: 3px solid hsl(var(--phosphor));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
