@@ -1,5 +1,5 @@
 /* Retro Watch service worker — relative paths for GitHub Pages subfolders */
-const CACHE_NAME = 'retro-watch-shell-v2';
+const CACHE_NAME = 'retro-watch-shell-v3';
 const APP_SHELL = [
   './',
   './index.html',

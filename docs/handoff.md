@@ -6,9 +6,10 @@ Plain-English guide for running and sharing the app.
 You pick a video on your phone or computer, choose PSP or 3DS, wait while your device converts it locally, then download the new file. Nothing is uploaded to a server.
 
 ## Hosting (GitHub Pages)
-1. Run `npm install` then `npm run build`.
-2. Publish the `dist/` folder to GitHub Pages (project site or subfolder is fine because paths use `./`).
-3. Open the published URL over HTTPS (required for installable PWAs).
+1. Pushes to `main` run `.github/workflows/deploy-pages.yml`, which builds the Vite app and deploys the `dist/` artifact.
+2. In the GitHub repo: **Settings → Pages → Build and deployment → Source: GitHub Actions** (not “Deploy from a branch”). Serving the raw repo root shows only the skip link because browsers cannot run `src/main.tsx`.
+3. Site URL: `https://jamieatucker.github.io/Retro-Watch/` (trailing slash). Production builds use `base: /Retro-Watch/`.
+4. Open the published URL over HTTPS (required for installable PWAs).
 
 ## Using the converter
 1. Tap **Upload video** and choose a clip.

@@ -6,7 +6,7 @@
 - **Conversion:** `@ffmpeg/ffmpeg` + `@ffmpeg/util` with single-thread `@ffmpeg/core` **`dist/esm`** URLs (required for Vite; UMD fails worker import)
 - **Tests:** Vitest (`tests/`)
 - **Optional CLI:** Python scripts in `utils/` calling system `ffmpeg` with the same presets
-- **Hosting target:** GitHub Pages / any static host (`base: './'`)
+- **Hosting target:** GitHub Pages via Actions (`GITHUB_PAGES=true` → `base: '/Retro-Watch/'`); local/dev uses `base: './'`
 
 ## Setup
 ```bash
